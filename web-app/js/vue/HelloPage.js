@@ -7,6 +7,9 @@ export default {
   template: `
 <div>
   <h1>{{this.message}}</h1>
+  <p>
+    {{ this.$t('test.label') }}
+  </p>
 </div>
 `
 }

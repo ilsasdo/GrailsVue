@@ -1,3 +1,4 @@
+<%@ page import="org.springframework.web.servlet.support.RequestContextUtils" %>
 <!DOCTYPE html>
 <!--[if lt IE 7 ]> <html lang="en" class="no-js ie6"> <![endif]-->
 <!--[if IE 7 ]>    <html lang="en" class="no-js ie7"> <![endif]-->
@@ -91,6 +92,15 @@
 		}
 	}
 	</style>
+	<script type="application/javascript">
+		// Init javascript i18n
+		$.i18n.properties({
+			name: 'messages',
+			path: "${resource(dir: '/js/i18n/')}",
+			mode: 'map',
+			language: '${org.springframework.web.servlet.support.RequestContextUtils.getLocale(request)}'
+		});
+	</script>
 	</head>
 	<body>
 		<div id="grailsLogo" role="banner"><a href="http://grails.org"><asset:image src="grails_logo.png" alt="Grails"/></a></div>
