@@ -15,6 +15,7 @@
 		<link rel="apple-touch-icon" sizes="114x114" href="${assetPath(src: 'apple-touch-icon-retina.png')}">
   		<asset:stylesheet src="application.css"/>
 		<asset:javascript src="application.js"/>
+		<script src="https://unpkg.com/vue@3.3.4/dist/vue.global.prod.js"></script>
 		<g:layoutHead/>
 	<style type="text/css" media="screen">
 	#status {

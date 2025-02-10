@@ -10,6 +10,7 @@ export default {
   <p>
     {{ this.$t('test.label') }}
   </p>
+  <a href="/GrailsVue/hello/myComponent">Go to My Component</a>
 </div>
 `
 }
