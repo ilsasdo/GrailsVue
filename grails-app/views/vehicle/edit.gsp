@@ -38,7 +38,7 @@
     <br>
 
     <p>
-        <vue:createApp vueJsFile="pages/vehicle/HondaSpecial.js">
+        <vue:createApp vueJsFile="HondaSpecial">
             $('#make').on('change', () => {
                 app.setMake($('#make').find(":selected").text());
             })

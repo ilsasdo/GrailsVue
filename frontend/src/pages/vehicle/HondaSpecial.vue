@@ -1,3 +1,4 @@
+<script>
 // nb: option api!
 export default {
   props: ['vehicle'],
@@ -18,11 +19,13 @@ export default {
     isHonda() {
       return this.make === 'Honda';
     }
-  },
+  }
+}
+</script>
 
-  // language=Vue
-  template: `<p>
+<template>
+<p>
   <span v-if="this.isHonda">Honda Special Component</span>
   <span v-else>Not Honda</span>
-</p>`
-}
+</p>
+</template>

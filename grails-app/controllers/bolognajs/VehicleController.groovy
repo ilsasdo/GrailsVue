@@ -52,7 +52,7 @@ class VehicleController {
     }
 
     def index() {
-        render(view: "/vuePage", model: [vueJsFile: "pages/vehicle/VehicleListPage.js"])
+        render(view: "/vuePage", model: [vueJsFile: "VehicleListPage"])
     }
 
     def create() {
