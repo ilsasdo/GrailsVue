@@ -22,19 +22,19 @@
 
 <g:form controller="vehicle" action="save" method="post">
     <label for="make">Make:</label>
-    <g:select id="make" name="make" from="${makes}" optionKey="id" optionValue="name"/>
+    <g:select id="make" name="make" from="${makes}" optionKey="id" optionValue="name" value="${vehicle.model?.make?.id}"/>
     <br>
 
     <label for="modelId">Model:</label>
-    <g:select id="model" name="modelId" from="${models}" optionKey="id" optionValue="name"/>
+    <g:select id="model" name="modelId" from="${models}" optionKey="id" optionValue="name" value="${vehicle.model?.id}"/>
     <br>
 
     <label for="color">Color:</label>
-    <g:textField type="text" id="color" name="color" required="required"/>
+    <g:textField type="text" id="color" name="color" required="required" value="${vehicle.color}"/>
     <br>
 
     <label for="plate">Plate:</label>
-    <g:textField type="text" id="plate" name="plate" required="required"/>
+    <g:textField type="text" id="plate" name="plate" required="required" value="${vehicle.plate}"/>
     <br>
 
     <g:submitButton name="save" value="Save"/>

@@ -34,23 +34,6 @@ class VehicleController {
             buildVehicle("Camry", "ABC123", "Red"),
             buildVehicle("Corolla", "DEF456", "Blue"),
             buildVehicle("RAV4", "GHI789", "Green"),
-            buildVehicle("Fusion", "JKL012", "Black"),
-            buildVehicle("Escape", "MNO345", "White"),
-            buildVehicle("Explorer", "PQR678", "Grey"),
-            buildVehicle("Civic", "STU901", "Yellow"),
-            buildVehicle("Accord", "VWX234", "Silver"),
-            buildVehicle("CR-V", "YZA567", "Beige"),
-            buildVehicle("Malibu", "BCD890", "Gold"),
-            buildVehicle("Equinox", "EFG123", "Orange"),
-            buildVehicle("Traverse", "HIJ456", "Purple"),
-            buildVehicle("3 Series", "KLM789", "Brown"),
-            buildVehicle("X5", "NOP012", "Pink"),
-            buildVehicle("5 Series", "QRS345", "Maroon"),
-            buildVehicle("Camry", "TUV678", "Navy"),
-            buildVehicle("Corolla", "WXY901", "Olive"),
-            buildVehicle("RAV4", "ZAB234", "Teal"),
-            buildVehicle("Escape", "CDE567", "Lime"),
-            buildVehicle("CR-V", "FGH890", "Aqua")
     ]
 
     def index() {
@@ -62,7 +45,8 @@ class VehicleController {
     }
 
     def edit() {
-        render(view: "/vehicle/edit", model: [vehicle: data.find { it.id == params.id }, makes: makes, models: models])
+        def vehicle = data.find { it.id == params.long("id") }
+        render(view: "/vehicle/edit", model: [vehicle: vehicle, makes: makes, models: models])
     }
 
     def save() {
