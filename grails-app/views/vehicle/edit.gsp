@@ -1,0 +1,44 @@
+<%@ page contentType="text/html;charset=UTF-8" %>
+<html>
+<head>
+    <meta name="layout" content="main"/>
+    <title>Create new vehicle</title>
+    <script type="text/javascript">
+      const makes = ${raw(makes) as grails.converters.JSON};
+      const models = ${raw(models) as grails.converters.JSON};
+
+      $(document).ready(function () {
+        $('#make').on("change", (function (value) {
+          $('#model').empty();
+          $('#model').append($('<option>', {value: '', text: 'Select model'}));
+          $('#model').append(models.filter(m => m.make.id == value.target.value).map(m => $('<option>', {value: m.id, text: m.name})));
+        }));
+      });
+
+    </script>
+</head>
+
+<body>
+
+<g:form controller="vehicle" action="save" method="post">
+    <label for="make">Make:</label>
+    <g:select id="make" name="make" from="${makes}" optionKey="id" optionValue="name"/>
+    <br>
+
+    <label for="modelId">Model:</label>
+    <g:select id="model" name="modelId" from="${models}" optionKey="id" optionValue="name"/>
+    <br>
+
+    <label for="color">Color:</label>
+    <g:textField type="text" id="color" name="color" required="required"/>
+    <br>
+
+    <label for="plate">Plate:</label>
+    <g:textField type="text" id="plate" name="plate" required="required"/>
+    <br>
+
+    <g:submitButton name="save" value="Save"/>
+</g:form>
+
+</body>
+</html>
