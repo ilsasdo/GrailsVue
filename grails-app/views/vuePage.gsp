@@ -9,25 +9,7 @@
 
 <body>
 
-<script type="module">
-  import i18nPlugin from "/static/js/vue/plugins/i18n.js"
-  import App from "/static/js/vue/${vueJsFile}"
+<vue:createApp vueJsFile="${vueJsFile}"/>
 
-  const {createApp} = Vue;
-
-  // required to let JQuery load the translations
-  $(document).ready(function () {
-    createApp({
-      components: {
-        App
-      }
-    }).use(i18nPlugin, {language: '${RequestContextUtils.getLocale(request)?.language ?: "it"}'})
-    .mount('#vue-app')
-  })
-</script>
-
-<div id="vue-app">
-    <app></app>
-</div>
 </body>
 </html>
