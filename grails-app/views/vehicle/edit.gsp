@@ -37,6 +37,14 @@
     <g:textField type="text" id="plate" name="plate" required="required" value="${vehicle.plate}"/>
     <br>
 
+    <p>
+        <vue:createApp vueJsFile="pages/vehicle/HondaSpecial.js">
+            $('#make').on('change', () => {
+                app.setMake($('#make').find(":selected").text());
+            })
+        </vue:createApp>
+    </p>
+
     <g:submitButton name="save" value="Save"/>
 </g:form>
 

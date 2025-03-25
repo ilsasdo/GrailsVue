@@ -21,9 +21,10 @@ class VueTagLib {
     
       // required to let JQuery load the translations
       \$(document).ready(function () {
-        createApp(App, ${props as JSON})
+        let app = createApp(App, ${props as JSON})
             .use(i18nPlugin, {language: '${RequestContextUtils.getLocale(request)?.language ?: "it"}'})
-            .mount('#${id}')
+            .mount('#${id}');
+        ${body()}
       })
 </script>
 <div id="${id}" class="${cssClass}">

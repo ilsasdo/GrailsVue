@@ -3,8 +3,6 @@
 <head>
     <title>${title}</title>
     <meta name="layout" content="main"/>
-    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
-    <script src="https://unpkg.com/vue@3.3.4/dist/vue.global.prod.js"></script>
 </head>
 
 <body>

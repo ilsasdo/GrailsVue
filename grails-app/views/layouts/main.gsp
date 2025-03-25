@@ -13,6 +13,8 @@
 		<link rel="shortcut icon" href="${assetPath(src: 'favicon.ico')}" type="image/x-icon">
 		<link rel="apple-touch-icon" href="${assetPath(src: 'apple-touch-icon.png')}">
 		<link rel="apple-touch-icon" sizes="114x114" href="${assetPath(src: 'apple-touch-icon-retina.png')}">
+		<script src="https://unpkg.com/vue@3.3.4/dist/vue.global.prod.js"> </script>
+		<script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"> </script>
   		<asset:stylesheet src="application.css"/>
 		<asset:javascript src="application.js"/>
 		<script type="text/javascript">
