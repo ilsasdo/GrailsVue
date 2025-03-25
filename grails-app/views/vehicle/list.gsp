@@ -5,8 +5,6 @@
     <title>${message(code: "create.new.vehicle")}</title>
     <script type="text/javascript">
         $(document).ready(function () {
-          console.log("vehicle list");
-          console.log("vehicle list" + $.i18n.prop('create.new.vehicle'));
           $(".link").html($.i18n.prop('create.new.vehicle'))
         });
     </script>

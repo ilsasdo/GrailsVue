@@ -47,10 +47,6 @@ class VehicleController {
         render(view: "/vehicle/list", model: [vehicles: data])
     }
 
-    def list() {
-        render(view: "/vehicle/list", model: [vehicles: data])
-    }
-
     def create() {
         render(view: "/vehicle/edit", model: [vehicle: new Vehicle(), makes: makes, models: models])
     }

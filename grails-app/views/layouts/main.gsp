@@ -17,14 +17,12 @@
 		<asset:javascript src="application.js"/>
 		<script type="text/javascript">
 		$(document).ready(function() {
-			console.log("loading messages")
 			$.i18n.properties({
 				name: 'messages',
 				path: "${resource(dir: 'js/i18n/')}",
 				mode: 'map',
 				language: '${RequestContextUtils.getLocale(request)}'
 			});
-			console.log('messages loaded: '+ $.i18n.prop('create.new.vehicle'))
 		});
 		</script>
 		<g:layoutHead/>
