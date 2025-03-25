@@ -1,3 +1,4 @@
+// nb: option api!
 export default {
   data() {
     return {
