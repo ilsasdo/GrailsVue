@@ -1,3 +1,4 @@
+<%@ page import="org.springframework.web.servlet.support.RequestContextUtils" %>
 <!DOCTYPE html>
 <!--[if lt IE 7 ]> <html lang="en" class="no-js ie6"> <![endif]-->
 <!--[if IE 7 ]>    <html lang="en" class="no-js ie7"> <![endif]-->
@@ -14,6 +15,18 @@
 		<link rel="apple-touch-icon" sizes="114x114" href="${assetPath(src: 'apple-touch-icon-retina.png')}">
   		<asset:stylesheet src="application.css"/>
 		<asset:javascript src="application.js"/>
+		<script type="text/javascript">
+		$(document).ready(function() {
+			console.log("loading messages")
+			$.i18n.properties({
+				name: 'messages',
+				path: "${resource(dir: 'js/i18n/')}",
+				mode: 'map',
+				language: '${RequestContextUtils.getLocale(request)}'
+			});
+			console.log('messages loaded: '+ $.i18n.prop('create.new.vehicle'))
+		});
+		</script>
 		<g:layoutHead/>
 	<style type="text/css" media="screen">
 	#status {

@@ -2,12 +2,19 @@
 <html>
 <head>
     <meta name="layout" content="main"/>
-    <title>Vehicle List</title>
+    <title>${message(code: "create.new.vehicle")}</title>
+    <script type="text/javascript">
+        $(document).ready(function () {
+          console.log("vehicle list");
+          console.log("vehicle list" + $.i18n.prop('create.new.vehicle'));
+          $(".link").html($.i18n.prop('create.new.vehicle'))
+        });
+    </script>
 </head>
-
 <body>
 
-<g:link controller="vehicle" action="create">Create new Vehicle</g:link>
+<g:link class="link" controller="vehicle" action="create"></g:link>
+
 <table border="1">
     <thead>
     <tr>

@@ -14,19 +14,9 @@ class VehicleController {
 
     private static List<Model> models = [
             buildModel("Toyota", "Camry", 2020),
-            buildModel("Toyota", "Corolla", 2021),
-            buildModel("Toyota", "RAV4", 2022),
             buildModel("Ford", "Fusion", 2020),
-            buildModel("Ford", "Escape", 2021),
-            buildModel("Ford", "Explorer", 2022),
             buildModel("Honda", "Civic", 2020),
-            buildModel("Honda", "Accord", 2021),
-            buildModel("Honda", "CR-V", 2022),
             buildModel("Chevrolet", "Malibu", 2020),
-            buildModel("Chevrolet", "Equinox", 2021),
-            buildModel("Chevrolet", "Traverse", 2022),
-            buildModel("BMW", "3 Series", 2020),
-            buildModel("BMW", "X5", 2021),
             buildModel("BMW", "5 Series", 2022)
     ]
 
