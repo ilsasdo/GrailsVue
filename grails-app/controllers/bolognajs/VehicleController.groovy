@@ -38,7 +38,17 @@ class VehicleController {
     ]
 
     def search() {
-        render (data as JSON)
+        def resp = data.collect { vehicle ->
+            [id   : vehicle.id,
+             color: vehicle.color,
+             plate: vehicle.plate,
+             model: [id  : vehicle.model.id,
+                     name: vehicle.model.name,
+                     year: vehicle.model.year,
+                     make: [id  : vehicle.model.make.id,
+                            name: vehicle.model.make.name]]]
+        }
+        render(resp as JSON)
     }
 
     def index() {
