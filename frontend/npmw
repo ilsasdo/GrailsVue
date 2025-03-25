@@ -1,0 +1,55 @@
+#!/usr/bin/env bash
+
+set -e
+
+# define what Node.js version you want use
+NODE_VERSION='v21.7.3'
+
+CACHE_DIR="${HOME}/.npmw"
+
+platform='unknown'
+unamestr=`uname`
+arch=`uname -a`
+
+if [[ "$unamestr" == 'Linux' ]]; then
+  platform='linux'
+elif [[ "$unamestr" == 'Darwin' ]]; then
+  platform='darwin'
+else
+  echo 'Sorry, your platform is not supported'
+  exit 1
+fi
+
+case $arch in
+  *x86_64*)
+    platform="${platform}-x64"
+    ;;
+
+  *arm64*)
+    platform="${platform}-arm64"
+    ;;
+
+  *)
+    echo 'Sorry, your architecture is not supported'
+    exit 1
+   ;;
+esac
+
+if [[ ! -d "${CACHE_DIR}" ]]; then
+  mkdir ${CACHE_DIR}
+fi
+
+nodestr="node-${NODE_VERSION}-${platform}"
+
+if [[ ! -f "${CACHE_DIR}/${nodestr}.tar.gz" ]]; then
+  url="https://nodejs.org/dist/${NODE_VERSION}/${nodestr}.tar.gz"
+  echo "Downloading ${nodestr}"
+  curl -q -o ${CACHE_DIR}/${nodestr}.tar.gz ${url}
+fi
+
+if [[ ! -d "${CACHE_DIR}/${nodestr}" ]]; then
+  echo "Unpacking ${nodestr}.tar.gz"
+  tar xf ${CACHE_DIR}/${nodestr}.tar.gz -C ${CACHE_DIR}/
+fi
+
+${CACHE_DIR}/${nodestr}/bin/node ${CACHE_DIR}/${nodestr}/bin/npm $@

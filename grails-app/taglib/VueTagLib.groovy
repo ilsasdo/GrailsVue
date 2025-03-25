@@ -7,17 +7,14 @@ class VueTagLib {
     static defaultEncodeAs = "raw"
 
     def createApp = { attrs, body ->
-        String vueJsFile = attrs.vueJsFile
+        String vueComponent = attrs.vueComponent
         String cssClass = attrs.cssClass ?: ""
         Map props = attrs.props ?: [:]
 
         def id = RandomStringUtils.randomAlphabetic(16)
         out << """
 <script type="module">
-      import i18nPlugin from "/static/js/vue/plugins/i18n.js"
-      import App from "/static/js/vue/${vueJsFile}"
-    
-      const {createApp} = Vue;
+      import {${vueComponent} as App, i18nPlugin, createApp} from "http://localhost:5173/src/main.js"
     
       // required to let JQuery load the translations
       \$(document).ready(function () {
