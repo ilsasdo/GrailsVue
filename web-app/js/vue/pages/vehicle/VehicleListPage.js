@@ -21,6 +21,9 @@ export default {
   template: `
     <div>
       <h1>{{this.message}}</h1>
+      <BaseLink href="/vehicle/create">
+        {{$t('create.new.vehicle')}}
+      </BaseLink>
       <table border="1">
         <thead>
         <tr>
