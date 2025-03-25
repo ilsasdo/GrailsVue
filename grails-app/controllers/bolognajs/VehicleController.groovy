@@ -1,5 +1,6 @@
 package bolognajs
 
+import grails.converters.JSON
 import org.apache.commons.lang.math.RandomUtils
 
 class VehicleController {
@@ -36,8 +37,12 @@ class VehicleController {
             buildVehicle("RAV4", "GHI789", "Green"),
     ]
 
+    def search() {
+        render (data as JSON)
+    }
+
     def index() {
-        render(view: "/vuePage", model: [vueJsFile: "VehicleListPage.js"])
+        render(view: "/vuePage", model: [vueJsFile: "pages/vehicle/VehicleListPage.js"])
     }
 
     def create() {
